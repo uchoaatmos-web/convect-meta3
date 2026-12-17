@@ -1,0 +1,109 @@
+CASO: C02
+EXPERIMENTO: CTRL_REF_CONUS
+# null usa a janela da integração cadastrada; datas explícitas em UTC.
+DATA_INICIO: null
+DATA_FIM: null
+RAIZ_TORO: /mnt/toro_uchoa/dados/CONVECT_META3
+RAIZ_SDA: /mnt/sda/comum/uchoa/CONVECT_DATA
+RAIZ_LOCAL: /home/uchoa/CONVECT_TOOLS
+PROCESSADOS: /mnt/toro_uchoa/dados/CONVECT_META3/PIPELINE_PRODUCAO/processados
+WRF:
+  padrao: 'wrfout_{DOMINIO}_*'
+  intervalo_min: {d01: 60, d02: 10, d03: 10}
+  criticas: [XLAT, XLONG, RAINC, RAINNC, T2, Q2, PSFC]
+  campos_superficie: [RAINC, RAINNC, T2, Q2, PSFC, U10, V10, PBLH, HFX, LH, TSK, SST]
+  campos_estaticos: [XLAT, XLONG, HGT, LANDMASK, LU_INDEX]
+  amostras_smoke: 3
+CARTOGRAFIA:
+  municipios: '{SDA}/CARTOGRAFIA/IBGE/2022/RJ/RJ_Municipios_2022.shp'
+  codigo: CD_MUN
+  nome: NM_MUN
+  estados: '{LOCAL}/cartografia_BR_qeNxTf/carto/BR_UF.geojson'
+OBS_HORARIAS:
+  colunas: {rede: rede, codigo: codigo, latitude: latitude, longitude: longitude, inicio_utc: inicio_utc, fim_utc: fim_utc, obs_mm: obs_mm}
+  unidade: mm
+CASOS:
+  C01:
+    dominios: [d01, d02, d03]
+    inicio: '2022-02-15 00:00:00'
+    fim: '2022-02-16 12:00:00'
+    observacoes:
+      caminho: '{LOCAL}/CONVECT_PIPELINE_ANALISE_04_3_LOCAL/casos/C01/referencia_raw/CONVECT_operacional_v1_2_3/entradas_C01/observacoes_harmonizadas.csv'
+      separador: ';'
+    setores: '/home/uchoa/CONVECT_TOOLS/CONVECT_PIPELINE_ANALISE_04_3_LOCAL/casos/C01/referencia_raw/C01_d01_integracao/resultado/setores_decisao.json'
+    radar:
+      inventario: '{SDA}/OBSERVACOES/RADAR/PICO_DO_COUTO/C01_20220215_20220216/inventario_radar.csv'
+      raiz: '{SDA}/OBSERVACOES/RADAR/PICO_DO_COUTO/C01_20220215_20220216'
+      separador: ','
+      coluna_arquivo: file
+    experimentos:
+      CTRL_REF_CONUS:
+        wrf: ['{TORO}/C01_PETROPOLIS/ARQUIVO_FRIO/CTRL_REF_CONUS/V5_1/WRF']
+  C02:
+    dominios: [d01, d02, d03]
+    inicio: '2022-11-26 00:00:00'
+    fim: '2022-11-27 12:00:00'
+    observacoes:
+      caminho: '{LOCAL}/pipeline_resultados/DO_ZERO/C02/analise_sokdvzso/CTRL_REF_CONUS/observacoes_harmonizadas/observacoes_harmonizadas.csv'
+      separador: ','
+    setores: '/home/uchoa/CONVECT_TOOLS/pipeline_resultados/DO_ZERO/C02/analise_sokdvzso/CTRL_REF_CONUS/referencia_nova/decisao_setores.json'
+    verificacao_existente:
+      fases: /home/uchoa/CONVECT_TOOLS/pipeline_resultados/DO_ZERO/C02/analise_sokdvzso/CTRL_REF_CONUS/config_setorial.json
+      C_REF: /home/uchoa/CONVECT_TOOLS/pipeline_resultados/DO_ZERO/C02/analise_sokdvzso/CTRL_REF_CONUS/verificacao/avaliacao/observacional/C_REF_pares.csv
+      GOES: /home/uchoa/CONVECT_TOOLS/pipeline_resultados/DO_ZERO/C02/analise_sokdvzso/CTRL_REF_CONUS/insumos_F04/GOES_C13_nativo.nc
+    radar:
+      inventario: '{SDA}/OBSERVACOES/RADAR/PICO_DO_COUTO/C02_20221126_20221127/MAXCAPPI/AQUISICAO/EXEC_20261016T133705109065Z/inventario.csv'
+      zip: '{SDA}/OBSERVACOES/RADAR/PICO_DO_COUTO/C02_20221126_20221127/MAXCAPPI/C02_PICO_COUTO_ANALISE_20261016_105056.zip'
+      separador: ';'
+      coluna_arquivo: arquivo
+    experimentos:
+      CTRL_REF_CONUS:
+        wrf: ['{TORO}/C02_REGIAO_DOS_LAGOS/EXPERIMENTOS/CTRL_DEFAULT_GFS/WRF']
+      CTRL_ALT_MYNN:
+        # Segmento de recuperação tem prioridade somente nos tempos sobrepostos.
+        wrf: ['{SDA}/PIPELINE/C02_TRI_PBL_MYNN26_EDMF_GFS_36H_3DOM_DT18/WRF', '{SDA}/PIPELINE/C02_TRI_PBL_MYNN26_EDMF_GFS_36H_3DOM_DT18/RECOVERY_MYNN_20221127T0300_pc8joj33']
+      CTRL_WDM6:
+        # Arquivos complementares das pastas identificadas; identidade de integração ainda não auditada.
+        wrf: ['{SDA}/PIPELINE/C02_CTRL_WDM6_GFS/WRF', '{TORO}/C02_REGIAO_DOS_LAGOS/EXPERIMENTOS/C02_CTRL_WDM6_GFS/NVME_FINAL']
+        ressalva: 'Origem complementar SDA/Toro; identidade da integração ainda não auditada.'
+      C02_CTRL_REF_LIN_GFS:
+        fim: '2022-11-26 06:00:00'
+        wrf: ['{TORO}/C02_REGIAO_DOS_LAGOS/EXPERIMENTOS/C02_CTRL_REF_LIN_GFS/PILOTO_6H/WRF']
+      C02_REF_QP_LIN_GFS:
+        fim: '2022-11-26 06:00:00'
+        wrf: ['{TORO}/C02_REGIAO_DOS_LAGOS/EXPERIMENTOS/C02_REF_QP_LIN_GFS/PILOTO_6H/WRF']
+  C03: {dominios: [d01, d02], experimentos: {}}
+  C04: {dominios: [d01, d02], experimentos: {}}
+  C05: {dominios: [d01, d02], experimentos: {}}
+
+ANALISE:
+  resultados: /mnt/toro_uchoa/dados/CONVECT_META3/PIPELINE_PRODUCAO/resultados
+  raios_km: {d01: [18, 27, 45], d02: [6, 9, 15], d03: [3, 5, 10]}
+  raios_principais_km: {d01: 27, d02: 9, d03: 5}
+  limiares_mm_h: [0.1, 5.0]
+  tolerancia_negativa_mm: 0.0001
+  classes_acumulado_mm: [0.1, 1, 5, 10, 20, 30, 50, 75, 100, 150, 200]
+  classes_delta_mm: [-200, -100, -50, -20, -10, -5, -1, 0, 1, 5, 10, 20, 50, 100, 200]
+  dpi: 300
+  diagnostico_vertical: true
+  # Nenhuma fase observada presumida. Fases declaradas no manifesto podem ser cadastradas.
+  fases: {}
+  sensibilidades:
+    C02:
+      QP10:
+        natureza: piloto_6h
+        variavel_perturbada: q_camada_kgkg
+        pares:
+          REF: [C02_CTRL_REF_LIN_GFS, C02_REF_QP_LIN_GFS]
+  controles:
+    C01: [CTRL_REF_CONUS]
+    C02: [CTRL_REF_CONUS, CTRL_ALT_MYNN, CTRL_WDM6]
+
+EXECUCAO:
+  trabalho: '{LOCAL}/CONVECT_PIPELINE/trabalho_wrf'
+  executaveis:
+    GEOGRID: ['/home/uchoa/WRF_ENV/Build/WPS-4.6.0/geogrid/src/geogrid.exe', '/home/pedrosa/WRF_ENV/Build/WPS-4.6.0/geogrid/src/geogrid.exe']
+    UNGRIB: ['/home/uchoa/WRF_ENV/Build/WPS-4.6.0/ungrib/src/ungrib.exe', '/home/pedrosa/WRF_ENV/Build/WPS-4.6.0/ungrib/src/ungrib.exe']
+    METGRID: ['/home/uchoa/WRF_ENV/Build/WPS-4.6.0/metgrid/src/metgrid.exe', '/home/pedrosa/WRF_ENV/Build/WPS-4.6.0/metgrid/src/metgrid.exe']
+    REAL: ['/home/pedrosa/WRF_ENV/Build/WRF-4.8.0/main/real.exe', '/home/uchoa/WRF_ENV/Build/WRF-4.8.0/main/real.exe']
+    WRF: ['/home/pedrosa/WRF_ENV/Build/WRF-4.8.0/main/wrf.exe', '/home/uchoa/WRF_ENV/Build/WRF-4.8.0/main/wrf.exe']

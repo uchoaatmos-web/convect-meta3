@@ -1,0 +1,51 @@
+titulo: 'CONVECT | Meta 3'
+subtitulo: 'Previsão de Sistemas Convectivos'
+fomento: 'Chamada Pública CNPq 15/2023'
+resumo: 'Análise integrada da modelagem numérica, radar e satélites para investigar a sensibilidade da convecção no Rio de Janeiro às condições atmosféricas e de superfície.'
+repositorio: https://github.com/uchoaatmos-web/convect-meta3
+resultados: /mnt/toro_uchoa/dados/CONVECT_META3/PIPELINE_PRODUCAO/resultados
+objetivos:
+  - Identificar fatores e áreas mais sensíveis.
+  - Avaliar a magnitude da resposta às condições de entrada frente aos erros do controle.
+  - Investigar a dependência da resposta à configuração física.
+frentes:
+  T: 'Temperatura em baixos níveis: perturbações de ±2 K.'
+  q: 'Umidade em baixos níveis: perturbações de ±10%.'
+  TSM: 'Temperatura da superfície do mar: MUR, 0,01°.'
+  T_solo: 'Temperatura continental: MODIS MOD11; temperatura de pele e camada superior do solo.'
+  Superfície terrestre: 'Topografia e uso do solo em experimentos independentes.'
+metodologia:
+  - 'WRF 4.8.0; CTRL_REF_CONUS: Thompson, MYJ, Noah, RRTMG e Tiedtke no d01.'
+  - 'GFS 0,25°; d01/d02: 9/3 km; d03: 1 km em C01 e C02.'
+  - 'Contraste MYNN–EDMF; WDM6 delimitado a C02, condicionado à decisão registrada.'
+  - 'Observações: INMET, CEMADEN, Alerta Rio, INEA, radar e GOES, conforme cobertura e QC.'
+  - 'Aquisição → WPS → real → WRF → QC → pós-processamento → verificação → relatório → portal.'
+  - 'Comparações pareadas com suporte espacial e temporal compatível; ausência de observação não equivale a chuva zero.'
+casos:
+  C01: 'Petrópolis | 15/02/2022'
+  C02: 'Região dos Lagos | 26–27/11/2022'
+  C03: 'Acari–Tanguá | 24/10/2024'
+  C04: 'Região dos Lagos, setor oceânico | 16–17/12/2024'
+perguntas:
+  - 'Quais fatores e áreas apresentam maior sensibilidade?'
+  - 'Qual a magnitude da resposta às perturbações frente ao erro do controle, sem atribuição causal?'
+  - 'Como a resposta depende da configuração física do WRF?'
+sintese: []
+publicacoes: []
+equipe:
+  - 'Tânia Ocimoto Oda — coordenação do projeto'
+  - 'Yasmin Uchoa da Silva — modelagem e análise meteorológica'
+agradecimentos: 'Agradecimentos ao CNPq pelo apoio à pesquisa.'
+# Somente arquivos revisados para divulgação pública. Padrões relativos a resultados.
+produtos_publicos:
+  - '**/*metric*.csv'
+  - '**/*metrica*.csv'
+  - '**/*resumo*.csv'
+  - '**/*sintese*.csv'
+  - '**/figuras/**/*.png'
+  - '**/figuras/**/*.webp'
+  - '**/relatorio*.html'
+# A cópia de código público exige revisão de credenciais e caminhos internos.
+publicar_codigo: false
+limite_csv_bytes: 2000000
+limite_imagem_bytes: 350000
